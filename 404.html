@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GeoGebra · Funciones del tema 11</title>
+
+  <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg1: #f8f4ef;
+      --bg2: #efe2d6;
+      --panel: #ffffff;
+      --ink: #2d2d2d;
+      --soft: #6b6b6b;
+      --accent: #d86d12;
+      --accent2: #1f5d94;
+      --border: #e7d6c5;
+      --shadow: 0 10px 28px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 2rem;
+    }
+    .sub {
+      margin: 0;
+      color: var(--soft);
+      line-height: 1.45;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 16px 0 22px;
+    }
+    .search {
+      flex: 1 1 340px;
+      min-width: 280px;
+      padding: 13px 14px;
+      font-size: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fffdfb;
+    }
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #f1c896;
+      background: #fff6ed;
+      color: #9a510e;
+      font-weight: 600;
+    }
+    details.group {
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 1.14rem;
+      color: var(--accent2);
+      background: #fff;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .count {
+      font-size: .92rem;
+      color: var(--soft);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      padding: 18px;
+      background: #fffdfa;
+      grid-auto-flow: dense;
+    }
+    .func-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #fff6ef);
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      text-align: left;
+      padding: 16px 16px 14px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .func-btn:hover {
+      transform: translateY(-2px);
+      border-color: #efb46b;
+      box-shadow: 0 10px 18px rgba(0,0,0,.08);
+    }
+    .func-btn.wide {
+      min-height: 150px;
+    }
+    .func-btn.piecewise {
+      grid-column: span 2;
+      min-height: 240px;
+      padding: 18px;
+    }
+    .formula-box {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 4px;
+      color: #163d80;
+    }
+    .func-btn.piecewise .formula-box {
+      justify-content: flex-start;
+      min-height: 156px;
+      padding-left: 8px;
+    }
+    .meta {
+      font-size: .84rem;
+      color: var(--soft);
+      line-height: 1.35;
+    }
+    .katex {
+      font-size: 1.08em;
+    }
+    .func-btn.piecewise .katex {
+      font-size: 1.16em;
+    }
+    .viewer {
+      display: grid;
+      grid-template-columns: minmax(360px, 430px) 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .side {
+      padding: 18px 20px;
+    }
+    .viewer-title {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: var(--accent2);
+    }
+    .viewer-group {
+      color: var(--soft);
+      margin: 0 0 10px;
+      font-size: .95rem;
+    }
+    .viewer-formula {
+      padding: 14px 16px;
+      background: #fff8f1;
+      border: 1px solid #f1d3b0;
+      border-radius: 14px;
+      min-height: 70px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .viewer-formula .katex {
+      font-size: 1.16em;
+    }
+    .info {
+      margin: 0 0 12px;
+      color: var(--soft);
+      line-height: 1.45;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .back-btn, .draw-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: .96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .back-btn {
+      background: #ebe6e0;
+      color: #4b4b4b;
+    }
+    .draw-btn {
+      background: #e67817;
+      color: white;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 10px;
+    }
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #eef5ff;
+      color: #295ea7;
+      border: 1px solid #d1e0ff;
+      font-size: .84rem;
+    }
+    .legend {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #d13b3b;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+    .dot.blue { background: #2d7ff9; }
+    .dot.orange { background: #f39c12; }
+    .line {
+      width: 22px;
+      height: 0;
+      border-top: 3px dashed #6a3dad;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+    #ggb-box {
+      padding: 14px;
+      min-height: 770px;
+    }
+    #ggb-element {
+      width: 100%;
+      min-height: 740px;
+    }
+    .small {
+      font-size: .88rem;
+      color: var(--soft);
+      line-height: 1.45;
+    }
+    @media (max-width: 1100px) {
+      .viewer {
+        grid-template-columns: 1fr;
+      }
+      #ggb-box { min-height: 620px; }
+      #ggb-element { min-height: 590px; }
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .func-btn.piecewise {
+        grid-column: span 1;
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero card">
+      <h1>GeoGebra · Banco de funciones del tema 11</h1>
+      <p class="sub">
+        Primera pantalla: botones con las funciones escritas en LaTeX. Segunda pantalla: representación en GeoGebra
+        con cortes, puntos notables y rectas destacadas cuando proceda.
+      </p>
+    </section>
+
+    <section id="menu-screen" class="screen active">
+      <div class="toolbar">
+        <input id="search" class="search" type="text" placeholder="Buscar por fórmula, tipo, página o bloque…">
+        <div class="pill"><strong id="total-count">0</strong> funciones cargadas</div>
+      </div>
+      <div id="groups-container"></div>
+    </section>
+
+    <section id="viewer-screen" class="screen">
+      <div class="viewer">
+        <div class="side card">
+          <h2 id="viewer-title" class="viewer-title">Función</h2>
+          <p id="viewer-group" class="viewer-group"></p>
+          <div id="viewer-formula" class="viewer-formula"></div>
+          <p id="viewer-info" class="info"></p>
+
+          <div class="btns">
+            <button id="back-btn" class="back-btn" type="button">← Volver al menú</button>
+            <button id="rerender-btn" class="draw-btn" type="button">Volver a dibujar</button>
+          </div>
+
+          <div id="chips" class="chips"></div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="dot blue"></span><span>función</span></div>
+            <div class="legend-item"><span class="dot"></span><span>cortes y puntos notables automáticos</span></div>
+            <div class="legend-item"><span class="dot orange"></span><span>extremos abiertos o cerrados añadidos manualmente</span></div>
+            <div class="legend-item"><span class="line"></span><span>rectas notables</span></div>
+          </div>
+
+          <p class="small" style="margin-top:14px;">
+            En las racionales y en algunas funciones a trozos se dibujan las rectas más importantes y los extremos
+            abiertos o cerrados. El reencuadre cambia según la función elegida.
+          </p>
+        </div>
+
+        <div id="ggb-box" class="card">
+          <div id="ggb-element"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FUNCTIONS = [{"group": "1. Funciones polinómicas", "name": "f(x)=3", "expr": "3", "source": "p.236 ejemplo", "view": [-5, 5, -1, 5], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.236 ejemplo", "pp.238-239 actividades"], "groups": ["1. Funciones polinómicas", "2. Proporcionalidad inversa"], "aliases": ["f(x)=3", "y=3"], "latex": "f(x)=3", "buttonSize": "normal", "id": 0}, {"group": "1. Funciones polinómicas", "name": "g(x)=2x+3", "expr": "2*x+3", "source": "p.236 ejemplo", "view": [-5, 5, -5, 15], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.236 ejemplo"], "groups": ["1. Funciones polinómicas"], "aliases": ["g(x)=2x+3"], "latex": "g(x)=2x+3", "buttonSize": "normal", "id": 1}, {"group": "1. Funciones polinómicas", "name": "h(x)=x^2-4x+3", "expr": "x^2-4*x+3", "source": "p.236 ejemplo", "view": [-2, 6, -2, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.236 ejemplo"], "groups": ["1. Funciones polinómicas"], "aliases": ["h(x)=x^2-4x+3"], "latex": "h(x)=x^2-4x+3", "buttonSize": "normal", "id": 2}, {"group": "1. Funciones polinómicas", "name": "i(x)=x^3-4x^2+3x+1", "expr": "x^3-4*x^2+3*x+1", "source": "p.236 ejemplo", "view": [-1, 5, -5, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.236 ejemplo"], "groups": ["1. Funciones polinómicas"], "aliases": ["i(x)=x^3-4x^2+3x+1"], "latex": "i(x)=x^3-4x^2+3x+1", "buttonSize": "normal", "id": 3}, {"group": "1. Funciones polinómicas", "name": "j(x)=x^4-4x^3+3x^2+x+1", "expr": "x^4-4*x^3+3*x^2+x+1", "source": "p.236 ejemplo", "view": [-1, 4.5, -3, 6], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.236 ejemplo"], "groups": ["1. Funciones polinómicas"], "aliases": ["j(x)=x^4-4x^3+3x^2+x+1"], "latex": "j(x)=x^4-4x^3+3x^2+x+1", "buttonSize": "wide", "id": 4}, {"group": "1. Funciones polinómicas", "name": "f(x)=2x", "expr": "2*x", "source": "pp.236-237 actividades", "view": [-5, 5, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=2x"], "latex": "f(x)=2x", "buttonSize": "normal", "id": 5}, {"group": "1. Funciones polinómicas", "name": "f(x)=2", "expr": "2", "source": "pp.236-237 actividades", "view": [-5, 5, -1, 5], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=2"], "latex": "f(x)=2", "buttonSize": "normal", "id": 6}, {"group": "1. Funciones polinómicas", "name": "f(x)=2x-3", "expr": "2*x-3", "source": "pp.236-237 actividades", "view": [-5, 5, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=2x-3"], "latex": "f(x)=2x-3", "buttonSize": "normal", "id": 7}, {"group": "1. Funciones polinómicas", "name": "f(x)=x/2", "expr": "x/2", "source": "pp.236-237 actividades", "view": [-6, 6, -4, 4], "type": "polynomial", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.236-237 actividades", "pp.238-239 actividades"], "groups": ["1. Funciones polinómicas", "2. Proporcionalidad inversa"], "aliases": ["f(x)=x/2", "y=x/2"], "latex": "f(x)=x/2", "buttonSize": "normal", "id": 8}, {"group": "1. Funciones polinómicas", "name": "f(x)=x^2/2", "expr": "x^2/2", "source": "pp.236-237 actividades", "view": [-6, 6, -1, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=x^2/2"], "latex": "f(x)=x^2/2", "buttonSize": "normal", "id": 9}, {"group": "1. Funciones polinómicas", "name": "f(x)=2x^2-3", "expr": "2*x^2-3", "source": "pp.236-237 actividades", "view": [-4, 4, -5, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=2x^2-3"], "latex": "f(x)=2x^2-3", "buttonSize": "normal", "id": 10}, {"group": "1. Funciones polinómicas", "name": "f(x)=2/(x^2-3)", "expr": "2/(x^2-3)", "source": "pp.236-237 actividades", "view": [-5, 5, -10, 10], "type": "rational", "lines": ["x=sqrt(3)", "x=-sqrt(3)", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=2/(x^2-3)"], "latex": "f(x)=2/(x^2-3)", "buttonSize": "normal", "id": 11}, {"group": "1. Funciones polinómicas", "name": "f(x)=-x^2+6x-8", "expr": "-x^2+6*x-8", "source": "pp.236-237 actividades", "view": [0, 6, -10, 3], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=-x^2+6x-8"], "latex": "f(x)=-x^2+6x-8", "buttonSize": "normal", "id": 12}, {"group": "1. Funciones polinómicas", "name": "f(x)=x^2+2", "expr": "x^2+2", "source": "pp.236-237 actividades", "view": [-4, 4, -1, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades", "p.244 vertical"], "groups": ["1. Funciones polinómicas", "5. Transformaciones"], "aliases": ["f(x)=x^2+2"], "latex": "f(x)=x^2+2", "buttonSize": "normal", "id": 13}, {"group": "1. Funciones polinómicas", "name": "f(x)=-x^2+2", "expr": "-x^2+2", "source": "pp.236-237 actividades", "view": [-4, 4, -5, 4], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=-x^2+2"], "latex": "f(x)=-x^2+2", "buttonSize": "normal", "id": 14}, {"group": "1. Funciones polinómicas", "name": "f(x)=x^2-4x", "expr": "x^2-4*x", "source": "pp.236-237 actividades", "view": [-2, 6, -5, 5], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=x^2-4x"], "latex": "f(x)=x^2-4x", "buttonSize": "normal", "id": 15}, {"group": "1. Funciones polinómicas", "name": "f(x)=-x^2+4x", "expr": "-x^2+4*x", "source": "pp.236-237 actividades", "view": [-1, 5, -2, 6], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=-x^2+4x"], "latex": "f(x)=-x^2+4x", "buttonSize": "normal", "id": 16}, {"group": "1. Funciones polinómicas", "name": "f(x)=x^2-5x+6", "expr": "x^2-5*x+6", "source": "pp.236-237 actividades", "view": [-1, 6, -3, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=x^2-5x+6"], "latex": "f(x)=x^2-5x+6", "buttonSize": "normal", "id": 17}, {"group": "1. Funciones polinómicas", "name": "f(x)=-x^2-4x-3", "expr": "-x^2-4*x-3", "source": "pp.236-237 actividades", "view": [-6, 2, -5, 2], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=-x^2-4x-3"], "latex": "f(x)=-x^2-4x-3", "buttonSize": "normal", "id": 18}, {"group": "1. Funciones polinómicas", "name": "f(x)=-(1/6)x^2+2x", "expr": "-(1/6)*x^2+2*x", "source": "pp.236-237 actividades", "view": [-2, 14, -2, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["pp.236-237 actividades"], "groups": ["1. Funciones polinómicas"], "aliases": ["f(x)=-(1/6)x^2+2x"], "latex": "f(x)=-(1/6)x^2+2x", "buttonSize": "normal", "id": 19}, {"group": "2. Proporcionalidad inversa", "name": "y=420/x", "expr": "420/x", "source": "p.238 ejemplo", "view": [0, 100, 0, 100], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.238 ejemplo"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=420/x"], "latex": "y=420/x", "buttonSize": "normal", "id": 20}, {"group": "2. Proporcionalidad inversa", "name": "y=3x", "expr": "3*x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=3x"], "latex": "y=3x", "buttonSize": "normal", "id": 21}, {"group": "2. Proporcionalidad inversa", "name": "y=4/x", "expr": "4/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=4/x"], "latex": "y=4/x", "buttonSize": "normal", "id": 22}, {"group": "2. Proporcionalidad inversa", "name": "y=1/(4x)", "expr": "1/(4*x)", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=1/(4x)"], "latex": "y=1/(4x)", "buttonSize": "normal", "id": 23}, {"group": "2. Proporcionalidad inversa", "name": "y=3x-3", "expr": "3*x-3", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=3x-3"], "latex": "y=3x-3", "buttonSize": "normal", "id": 24}, {"group": "2. Proporcionalidad inversa", "name": "y=x+2/3", "expr": "x+2/3", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=x+2/3"], "latex": "y=x+2/3", "buttonSize": "normal", "id": 25}, {"group": "2. Proporcionalidad inversa", "name": "y=x/3", "expr": "x/3", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=x/3"], "latex": "y=x/3", "buttonSize": "normal", "id": 26}, {"group": "2. Proporcionalidad inversa", "name": "y=3/x", "expr": "3/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=3/x"], "latex": "y=3/x", "buttonSize": "normal", "id": 27}, {"group": "2. Proporcionalidad inversa", "name": "y=2/(3x)", "expr": "2/(3*x)", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=2/(3x)"], "latex": "y=2/(3x)", "buttonSize": "normal", "id": 28}, {"group": "2. Proporcionalidad inversa", "name": "y=-2/x", "expr": "-2/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-2/x"], "latex": "y=-2/x", "buttonSize": "normal", "id": 29}, {"group": "2. Proporcionalidad inversa", "name": "y=-5x", "expr": "-5*x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-5x"], "latex": "y=-5x", "buttonSize": "normal", "id": 30}, {"group": "2. Proporcionalidad inversa", "name": "y=-8/x", "expr": "-8/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-8/x"], "latex": "y=-8/x", "buttonSize": "normal", "id": 31}, {"group": "2. Proporcionalidad inversa", "name": "y=10/x", "expr": "10/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=10/x"], "latex": "y=10/x", "buttonSize": "normal", "id": 32}, {"group": "2. Proporcionalidad inversa", "name": "y=-7/x", "expr": "-7/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-7/x"], "latex": "y=-7/x", "buttonSize": "normal", "id": 33}, {"group": "2. Proporcionalidad inversa", "name": "y=2/x", "expr": "2/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=2/x"], "latex": "y=2/x", "buttonSize": "normal", "id": 34}, {"group": "2. Proporcionalidad inversa", "name": "y=6/x", "expr": "6/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=6/x"], "latex": "y=6/x", "buttonSize": "normal", "id": 35}, {"group": "2. Proporcionalidad inversa", "name": "y=-6/x", "expr": "-6/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-6/x"], "latex": "y=-6/x", "buttonSize": "normal", "id": 36}, {"group": "2. Proporcionalidad inversa", "name": "y=8/x", "expr": "8/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=8/x"], "latex": "y=8/x", "buttonSize": "normal", "id": 37}, {"group": "2. Proporcionalidad inversa", "name": "y=1/x", "expr": "1/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=1/x"], "latex": "y=1/x", "buttonSize": "normal", "id": 38}, {"group": "2. Proporcionalidad inversa", "name": "y=-3/x", "expr": "-3/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-3/x"], "latex": "y=-3/x", "buttonSize": "normal", "id": 39}, {"group": "2. Proporcionalidad inversa", "name": "y=-20/x", "expr": "-20/x", "source": "pp.238-239 actividades", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.238-239 actividades"], "groups": ["2. Proporcionalidad inversa"], "aliases": ["y=-20/x"], "latex": "y=-20/x", "buttonSize": "normal", "id": 40}, {"group": "3. Funciones racionales", "name": "f(x)=(10x-8)/x", "expr": "(10*x-8)/x", "source": "p.240 ejemplo", "view": [-10, 10, -10, 20], "type": "rational", "lines": ["x=0", "y=10"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.240 ejemplo"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=(10x-8)/x"], "latex": "f(x)=(10x-8)/x", "buttonSize": "normal", "id": 41}, {"group": "3. Funciones racionales", "name": "f(x)=(10x-8)/(x-2)", "expr": "(10*x-8)/(x-2)", "source": "p.240 ejemplo", "view": [-6, 10, -10, 25], "type": "rational", "lines": ["x=2", "y=10"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.240 ejemplo"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=(10x-8)/(x-2)"], "latex": "f(x)=(10x-8)/(x-2)", "buttonSize": "normal", "id": 42}, {"group": "3. Funciones racionales", "name": "f(x)=x/(x+2)", "expr": "x/(x+2)", "source": "pp.240-241", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=-2", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.240-241"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=x/(x+2)"], "latex": "f(x)=x/(x+2)", "buttonSize": "normal", "id": 43}, {"group": "3. Funciones racionales", "name": "f(x)=(x-1)/(x-3)", "expr": "(x-1)/(x-3)", "source": "pp.240-241", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=3", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.240-241"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=(x-1)/(x-3)"], "latex": "f(x)=(x-1)/(x-3)", "buttonSize": "normal", "id": 44}, {"group": "3. Funciones racionales", "name": "f(x)=1/(x-1)^2", "expr": "1/((x-1)^2)", "source": "p.240 ejemplo", "view": [-4, 6, -1, 10], "type": "rational", "lines": ["x=1", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.240 ejemplo"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=1/(x-1)^2"], "latex": "f(x)=1/(x-1)^2", "buttonSize": "normal", "id": 45}, {"group": "3. Funciones racionales", "name": "f(x)=-2x/(x^2-4)", "expr": "-2*x/(x^2-4)", "source": "pp.240-241", "view": [-8, 8, -8, 8], "type": "rational", "lines": ["x=-2", "x=2", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.240-241"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=-2x/(x^2-4)"], "latex": "f(x)=-2x/(x^2-4)", "buttonSize": "normal", "id": 46}, {"group": "3. Funciones racionales", "name": "f(x)=(x^2-4x+5)/(x-2)", "expr": "(x^2-4*x+5)/(x-2)", "source": "pp.240-241", "view": [-6, 10, -10, 10], "type": "rational", "lines": ["x=2", "y=x-2"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["pp.240-241"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=(x^2-4x+5)/(x-2)"], "latex": "f(x)=(x^2-4x+5)/(x-2)", "buttonSize": "wide", "id": 47}, {"group": "3. Funciones racionales", "name": "y=1/(x+4)", "expr": "1/(x+4)", "source": "p.241 actividad 17", "view": [-10, 5, -10, 10], "type": "rational", "lines": ["x=-4", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 17"], "groups": ["3. Funciones racionales"], "aliases": ["y=1/(x+4)"], "latex": "y=1/(x+4)", "buttonSize": "normal", "id": 48}, {"group": "3. Funciones racionales", "name": "y=(x+4)/2", "expr": "(x+4)/2", "source": "p.241 actividad 17", "view": [-10, 6, -5, 10], "type": "rational", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 17"], "groups": ["3. Funciones racionales"], "aliases": ["y=(x+4)/2"], "latex": "y=(x+4)/2", "buttonSize": "normal", "id": 49}, {"group": "3. Funciones racionales", "name": "y=(x^2+2)/(x+2)", "expr": "(x^2+2)/(x+2)", "source": "p.241 actividad 17", "view": [-8, 8, -10, 10], "type": "rational", "lines": ["x=-2", "y=x-2"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 17"], "groups": ["3. Funciones racionales"], "aliases": ["y=(x^2+2)/(x+2)"], "latex": "y=(x^2+2)/(x+2)", "buttonSize": "normal", "id": 50}, {"group": "3. Funciones racionales", "name": "y=(x^2+2)/2", "expr": "(x^2+2)/2", "source": "p.241 actividad 17", "view": [-5, 5, -1, 15], "type": "rational", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 17"], "groups": ["3. Funciones racionales"], "aliases": ["y=(x^2+2)/2"], "latex": "y=(x^2+2)/2", "buttonSize": "normal", "id": 51}, {"group": "3. Funciones racionales", "name": "f(x)=1/(x^2-1)", "expr": "1/(x^2-1)", "source": "p.241 actividad 18", "view": [-4, 4, -10, 10], "type": "rational", "lines": ["x=-1", "x=1", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 18"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=1/(x^2-1)"], "latex": "f(x)=1/(x^2-1)", "buttonSize": "normal", "id": 52}, {"group": "3. Funciones racionales", "name": "f(x)=1/(x-3)^2", "expr": "1/((x-3)^2)", "source": "p.241 actividad 18", "view": [-2, 8, -1, 10], "type": "rational", "lines": ["x=3", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 18"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=1/(x-3)^2"], "latex": "f(x)=1/(x-3)^2", "buttonSize": "normal", "id": 53}, {"group": "3. Funciones racionales", "name": "I(t)=30000t/(t+199)", "expr": "30000*x/(x+199)", "source": "p.241 actividad 24", "view": [-250, 450, -5000, 35000], "type": "rational", "lines": ["x=-199", "y=30000"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 24"], "groups": ["3. Funciones racionales"], "aliases": ["I(t)=30000t/(t+199)"], "latex": "I(t)=30000t/(t+199)", "buttonSize": "wide", "id": 54}, {"group": "3. Funciones racionales", "name": "f(x)=(x^2-9)/(x-3)", "expr": "(x^2-9)/(x-3)", "source": "p.241 actividad 20", "view": [-8, 8, -10, 10], "type": "rational", "lines": ["x=3", "y=x+3"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 20"], "groups": ["3. Funciones racionales"], "aliases": ["f(x)=(x^2-9)/(x-3)"], "latex": "f(x)=(x^2-9)/(x-3)", "buttonSize": "normal", "id": 55}, {"group": "3. Funciones racionales", "name": "g(x)=x+3", "expr": "x+3", "source": "p.241 actividad 20", "view": [-8, 8, -5, 15], "type": "rational", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 20"], "groups": ["3. Funciones racionales"], "aliases": ["g(x)=x+3"], "latex": "g(x)=x+3", "buttonSize": "normal", "id": 56}, {"group": "3. Funciones racionales", "name": "y=(x+1)/x", "expr": "(x+1)/x", "source": "p.241 actividad 21", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 21"], "groups": ["3. Funciones racionales"], "aliases": ["y=(x+1)/x"], "latex": "y=(x+1)/x", "buttonSize": "normal", "id": 57}, {"group": "3. Funciones racionales", "name": "y=x/(x+1)", "expr": "x/(x+1)", "source": "p.241 actividad 21", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=-1", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 21"], "groups": ["3. Funciones racionales"], "aliases": ["y=x/(x+1)"], "latex": "y=x/(x+1)", "buttonSize": "normal", "id": 58}, {"group": "3. Funciones racionales", "name": "y=(x-4)/x", "expr": "(x-4)/x", "source": "p.241 actividad 21", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 21"], "groups": ["3. Funciones racionales"], "aliases": ["y=(x-4)/x"], "latex": "y=(x-4)/x", "buttonSize": "normal", "id": 59}, {"group": "3. Funciones racionales", "name": "y=x/(x-4)", "expr": "x/(x-4)", "source": "p.241 actividad 21", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=4", "y=1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.241 actividad 21"], "groups": ["3. Funciones racionales"], "aliases": ["y=x/(x-4)"], "latex": "y=x/(x-4)", "buttonSize": "normal", "id": 60}, {"group": "4. Funciones definidas a trozos", "name": "Franqueo postal", "expr": "If[(0<=x)&&(x<=20),0.82,If[(20<x)&&(x<=50),0.92,If[(50<x)&&(x<=100),1.45,If[(100<x)&&(x<=500),2.90]]]]", "source": "p.242 ejemplo", "view": [0, 520, 0, 3.4], "type": "piecewise", "lines": [], "manualPoints": [{"x": 20, "y": 0.82, "open": false}, {"x": 20, "y": 0.92, "open": true}, {"x": 50, "y": 0.92, "open": false}, {"x": 50, "y": 1.45, "open": true}, {"x": 100, "y": 1.45, "open": false}, {"x": 100, "y": 2.9, "open": true}, {"x": 500, "y": 2.9, "open": false}], "showAxis": false, "note": "", "sources": ["p.242 ejemplo"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["Franqueo postal"], "latex": "f(x)=\\begin{cases}0.82 & \\text{si } 0\\le x\\le 20\\\\0.92 & \\text{si } 20<x\\le 50\\\\1.45 & \\text{si } 50<x\\le 100\\\\2.90 & \\text{si } 100<x\\le 500\\end{cases}", "buttonSize": "piecewise", "id": 61}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={-x, 2, x-1}", "expr": "If[(-4<=x)&&(x<=-2),-x,If[(-2<x)&&(x<=3),2,If[(3<x)&&(x<=6),x-1]]]", "source": "p.242 ejercicio 26", "view": [-5, 7, -1, 6], "type": "piecewise", "lines": [], "manualPoints": [{"x": -4, "y": 4, "open": false}, {"x": -2, "y": 2, "open": false}, {"x": 3, "y": 2, "open": false}, {"x": 6, "y": 5, "open": false}], "showAxis": false, "note": "", "sources": ["p.242 ejercicio 26"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={-x, 2, x-1}"], "latex": "f(x)=\\begin{cases}-x & \\text{si } -4\\le x\\le -2\\\\2 & \\text{si } -2<x\\le 3\\\\x-1 & \\text{si } 3<x\\le 6\\end{cases}", "buttonSize": "piecewise", "id": 62}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={-2, x}", "expr": "If[(-3<=x)&&(x<1),-2,If[(1<=x)&&(x<=3),x]]", "source": "p.243 actividad 27", "view": [-4, 4, -3, 4], "type": "piecewise", "lines": [], "manualPoints": [{"x": -3, "y": -2, "open": false}, {"x": 1, "y": -2, "open": true}, {"x": 1, "y": 1, "open": false}, {"x": 3, "y": 3, "open": false}], "showAxis": false, "note": "", "sources": ["p.243 actividad 27"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={-2, x}"], "latex": "f(x)=\\begin{cases}-2 & \\text{si } -3\\le x<1\\\\x & \\text{si } 1\\le x\\le 3\\end{cases}", "buttonSize": "piecewise", "id": 63}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={x+1, 2x-3}", "expr": "If[x<1,x+1,2*x-3]", "source": "p.243 actividad 28a", "view": [-4, 5, -4, 6], "type": "piecewise", "lines": [], "manualPoints": [{"x": 1, "y": 2, "open": true}, {"x": 1, "y": -1, "open": false}], "showAxis": false, "note": "", "sources": ["p.243 actividad 28a"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={x+1, 2x-3}"], "latex": "f(x)=\\begin{cases}x+1 & \\text{si } x<1\\\\2x-3 & \\text{si } x\\ge 1\\end{cases}", "buttonSize": "piecewise", "id": 64}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={x-2, 4-x}", "expr": "If[x<=4,x-2,4-x]", "source": "p.243 actividad 28b", "view": [-1, 8, -4, 4], "type": "piecewise", "lines": [], "manualPoints": [{"x": 4, "y": 2, "open": false}, {"x": 4, "y": 0, "open": true}], "showAxis": false, "note": "", "sources": ["p.243 actividad 28b"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={x-2, 4-x}"], "latex": "f(x)=\\begin{cases}x-2 & \\text{si } x\\le 4\\\\4-x & \\text{si } x>4\\end{cases}", "buttonSize": "piecewise", "id": 65}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={x+6,-2,x-3}", "expr": "If[(-6<=x)&&(x<-2),x+6,If[(-2<x)&&(x<=3),-2,If[(3<x)&&(x<=7),x-3]]]", "source": "p.243 actividad 28c", "view": [-7, 8, -4, 5], "type": "piecewise", "lines": [], "manualPoints": [{"x": -6, "y": 0, "open": false}, {"x": -2, "y": 4, "open": true}, {"x": -2, "y": -2, "open": true}, {"x": 3, "y": -2, "open": false}, {"x": 3, "y": 0, "open": true}, {"x": 7, "y": 4, "open": false}], "showAxis": false, "note": "", "sources": ["p.243 actividad 28c"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={x+6,-2,x-3}"], "latex": "f(x)=\\begin{cases}x+6 & \\text{si } -6\\le x<-2\\\\-2 & \\text{si } -2<x\\le 3\\\\x-3 & \\text{si } 3<x\\le 7\\end{cases}", "buttonSize": "piecewise", "id": 66}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={x^2+1,2x-3}", "expr": "If[x<=1,x^2+1,2*x-3]", "source": "p.243 actividad 30a", "view": [-4, 5, -4, 8], "type": "piecewise", "lines": [], "manualPoints": [{"x": 1, "y": 2, "open": false}, {"x": 1, "y": -1, "open": true}], "showAxis": true, "note": "", "sources": ["p.243 actividad 30a"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={x^2+1,2x-3}"], "latex": "f(x)=\\begin{cases}x^{2}+1 & \\text{si } x\\le 1\\\\2x-3 & \\text{si } x>1\\end{cases}", "buttonSize": "piecewise", "id": 67}, {"group": "4. Funciones definidas a trozos", "name": "f(x)={-x^2+1,-x}", "expr": "If[x<=0,-x^2+1,-x]", "source": "p.243 actividad 30b", "view": [-4, 4, -5, 3], "type": "piecewise", "lines": [], "manualPoints": [{"x": 0, "y": 1, "open": false}, {"x": 0, "y": 0, "open": true}], "showAxis": true, "note": "", "sources": ["p.243 actividad 30b"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)={-x^2+1,-x}"], "latex": "f(x)=\\begin{cases}-x^{2}+1 & \\text{si } x\\le 0\\\\-x & \\text{si } x>0\\end{cases}", "buttonSize": "piecewise", "id": 68}, {"group": "4. Funciones definidas a trozos", "name": "f(x)=|x|", "expr": "abs(x)", "source": "p.243 ejercicio resuelto 33", "view": [-5, 5, -1, 5], "type": "absolute", "lines": ["x=0"], "manualPoints": [{"x": 0, "y": 0, "open": false}], "showAxis": true, "note": "", "sources": ["p.243 ejercicio resuelto 33"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)=|x|"], "latex": "f(x)=|x|", "buttonSize": "normal", "id": 69}, {"group": "4. Funciones definidas a trozos", "name": "f(x)=|x+2|", "expr": "abs(x+2)", "source": "p.243 actividad 34", "view": [-7, 3, -1, 6], "type": "absolute", "lines": ["x=-2"], "manualPoints": [{"x": -2, "y": 0, "open": false}], "showAxis": true, "note": "", "sources": ["p.243 actividad 34"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)=|x+2|"], "latex": "f(x)=|x+2|", "buttonSize": "normal", "id": 70}, {"group": "4. Funciones definidas a trozos", "name": "f(x)=|x-3|", "expr": "abs(x-3)", "source": "p.243 actividad 34", "view": [-2, 8, -1, 6], "type": "absolute", "lines": ["x=3"], "manualPoints": [{"x": 3, "y": 0, "open": false}], "showAxis": true, "note": "", "sources": ["p.243 actividad 34"], "groups": ["4. Funciones definidas a trozos"], "aliases": ["f(x)=|x-3|"], "latex": "f(x)=|x-3|", "buttonSize": "normal", "id": 71}, {"group": "5. Transformaciones", "name": "f(x)=x^2", "expr": "x^2", "source": "p.244 base", "view": [-4, 4, -1, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.244 base"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^2"], "latex": "f(x)=x^2", "buttonSize": "normal", "id": 72}, {"group": "5. Transformaciones", "name": "f(x)=x^2-3", "expr": "x^2-3", "source": "p.244 vertical", "view": [-4, 4, -5, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.244 vertical"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^2-3"], "latex": "f(x)=x^2-3", "buttonSize": "normal", "id": 73}, {"group": "5. Transformaciones", "name": "f(x)=(x+2)^2", "expr": "(x+2)^2", "source": "p.244 horizontal", "view": [-6, 4, -1, 12], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.244 horizontal"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=(x+2)^2"], "latex": "f(x)=(x+2)^2", "buttonSize": "normal", "id": 74}, {"group": "5. Transformaciones", "name": "f(x)=(x-3)^2", "expr": "(x-3)^2", "source": "p.244 horizontal", "view": [-2, 8, -1, 12], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.244 horizontal"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=(x-3)^2"], "latex": "f(x)=(x-3)^2", "buttonSize": "normal", "id": 75}, {"group": "5. Transformaciones", "name": "f(x)=-x+1", "expr": "-x+1", "source": "p.245 actividad 36", "view": [-5, 5, -5, 6], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 36"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x+1"], "latex": "f(x)=-x+1", "buttonSize": "normal", "id": 76}, {"group": "5. Transformaciones", "name": "f(x)=-x-2", "expr": "-x-2", "source": "p.245 actividad 36", "view": [-5, 5, -7, 3], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 36"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x-2"], "latex": "f(x)=-x-2", "buttonSize": "normal", "id": 77}, {"group": "5. Transformaciones", "name": "f(x)=-x+3", "expr": "-x+3", "source": "p.245 actividad 36", "view": [-5, 5, -3, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 36"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x+3"], "latex": "f(x)=-x+3", "buttonSize": "normal", "id": 78}, {"group": "5. Transformaciones", "name": "f(x)=-x", "expr": "-x", "source": "p.245 actividad 36", "view": [-5, 5, -5, 5], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 36"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x"], "latex": "f(x)=-x", "buttonSize": "normal", "id": 79}, {"group": "5. Transformaciones", "name": "f(x)=-(x-1)^2", "expr": "-(x-1)^2", "source": "p.245 actividad 37", "view": [-3, 5, -8, 2], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 37"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-(x-1)^2"], "latex": "f(x)=-(x-1)^2", "buttonSize": "normal", "id": 80}, {"group": "5. Transformaciones", "name": "f(x)=-(x+1)^2", "expr": "-(x+1)^2", "source": "p.245 actividad 37", "view": [-5, 3, -8, 2], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 37"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-(x+1)^2"], "latex": "f(x)=-(x+1)^2", "buttonSize": "normal", "id": 81}, {"group": "5. Transformaciones", "name": "f(x)=-x^2", "expr": "-x^2", "source": "p.245 actividad 37", "view": [-4, 4, -10, 2], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 37"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x^2"], "latex": "f(x)=-x^2", "buttonSize": "normal", "id": 82}, {"group": "5. Transformaciones", "name": "f(x)=x^2+x", "expr": "x^2+x", "source": "p.245 actividad 38", "view": [-4, 3, -3, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 38"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^2+x"], "latex": "f(x)=x^2+x", "buttonSize": "normal", "id": 83}, {"group": "5. Transformaciones", "name": "f(x)=x^2-3x+2", "expr": "x^2-3*x+2", "source": "p.245 actividad 38", "view": [-2, 5, -3, 6], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 38"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^2-3x+2"], "latex": "f(x)=x^2-3x+2", "buttonSize": "normal", "id": 84}, {"group": "5. Transformaciones", "name": "f(x)=x^2+3x+2", "expr": "x^2+3*x+2", "source": "p.245 actividad 38", "view": [-5, 2, -3, 6], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 38"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^2+3x+2"], "latex": "f(x)=x^2+3x+2", "buttonSize": "normal", "id": 85}, {"group": "5. Transformaciones", "name": "f(x)=2x+2", "expr": "2*x+2", "source": "p.245 actividad 39", "view": [-5, 5, -8, 12], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 39"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=2x+2"], "latex": "f(x)=2x+2", "buttonSize": "normal", "id": 86}, {"group": "5. Transformaciones", "name": "f(x)=2x+4", "expr": "2*x+4", "source": "p.245 actividad 39", "view": [-5, 5, -8, 14], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 39"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=2x+4"], "latex": "f(x)=2x+4", "buttonSize": "normal", "id": 87}, {"group": "5. Transformaciones", "name": "f(x)=2x-6", "expr": "2*x-6", "source": "p.245 actividad 39", "view": [-5, 7, -12, 8], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 39"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=2x-6"], "latex": "f(x)=2x-6", "buttonSize": "normal", "id": 88}, {"group": "5. Transformaciones", "name": "f(x)=x^3", "expr": "x^3", "source": "p.245 actividad 40", "view": [-3, 3, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 40"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=x^3"], "latex": "f(x)=x^3", "buttonSize": "normal", "id": 89}, {"group": "5. Transformaciones", "name": "g(x)=(x+1)^3", "expr": "(x+1)^3", "source": "p.245 actividad 40", "view": [-4, 2, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 40"], "groups": ["5. Transformaciones"], "aliases": ["g(x)=(x+1)^3"], "latex": "g(x)=(x+1)^3", "buttonSize": "normal", "id": 90}, {"group": "5. Transformaciones", "name": "h(x)=(x-2)^3", "expr": "(x-2)^3", "source": "p.245 actividad 40", "view": [-1, 5, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 40"], "groups": ["5. Transformaciones"], "aliases": ["h(x)=(x-2)^3"], "latex": "h(x)=(x-2)^3", "buttonSize": "normal", "id": 91}, {"group": "5. Transformaciones", "name": "f(x)=1/x+2", "expr": "1/x+2", "source": "p.245 actividad 41", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=2"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/x+2"], "latex": "f(x)=1/x+2", "buttonSize": "normal", "id": 92}, {"group": "5. Transformaciones", "name": "f(x)=1/x-2", "expr": "1/x-2", "source": "p.245 actividad 41", "view": [-10, 10, -10, 10], "type": "rational", "lines": ["x=0", "y=-2"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/x-2"], "latex": "f(x)=1/x-2", "buttonSize": "normal", "id": 93}, {"group": "5. Transformaciones", "name": "f(x)=1/(x+2)", "expr": "1/(x+2)", "source": "p.245 actividad 41", "view": [-10, 6, -10, 10], "type": "rational", "lines": ["x=-2", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/(x+2)"], "latex": "f(x)=1/(x+2)", "buttonSize": "normal", "id": 94}, {"group": "5. Transformaciones", "name": "f(x)=1/(x+3)", "expr": "1/(x+3)", "source": "p.245 actividad 41", "view": [-10, 5, -10, 10], "type": "rational", "lines": ["x=-3", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/(x+3)"], "latex": "f(x)=1/(x+3)", "buttonSize": "normal", "id": 95}, {"group": "5. Transformaciones", "name": "f(x)=1/(x-2)", "expr": "1/(x-2)", "source": "p.245 actividad 41", "view": [-6, 10, -10, 10], "type": "rational", "lines": ["x=2", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/(x-2)"], "latex": "f(x)=1/(x-2)", "buttonSize": "normal", "id": 96}, {"group": "5. Transformaciones", "name": "f(x)=1/(x-3)", "expr": "1/(x-3)", "source": "p.245 actividad 41", "view": [-5, 10, -10, 10], "type": "rational", "lines": ["x=3", "y=0"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 41"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/(x-3)"], "latex": "f(x)=1/(x-3)", "buttonSize": "normal", "id": 97}, {"group": "5. Transformaciones", "name": "f(x)=-x^3", "expr": "-x^3", "source": "p.245 ejercicio 42", "view": [-3, 3, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 ejercicio 42"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=-x^3"], "latex": "f(x)=-x^3", "buttonSize": "normal", "id": 98}, {"group": "5. Transformaciones", "name": "g(x)=-(x-3)^3", "expr": "-(x-3)^3", "source": "p.245 ejercicio 42", "view": [-1, 7, -10, 10], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 ejercicio 42"], "groups": ["5. Transformaciones"], "aliases": ["g(x)=-(x-3)^3"], "latex": "g(x)=-(x-3)^3", "buttonSize": "normal", "id": 99}, {"group": "5. Transformaciones", "name": "h(x)=-(x-3)^3+2", "expr": "-(x-3)^3+2", "source": "p.245 ejercicio 42", "view": [-1, 7, -8, 12], "type": "polynomial", "lines": [], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 ejercicio 42"], "groups": ["5. Transformaciones"], "aliases": ["h(x)=-(x-3)^3+2"], "latex": "h(x)=-(x-3)^3+2", "buttonSize": "normal", "id": 100}, {"group": "5. Transformaciones", "name": "f(x)=1/(x+5)-1", "expr": "1/(x+5)-1", "source": "p.245 actividad 43", "view": [-12, 4, -8, 6], "type": "rational", "lines": ["x=-5", "y=-1"], "manualPoints": [], "showAxis": false, "note": "", "sources": ["p.245 actividad 43"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=1/(x+5)-1"], "latex": "f(x)=1/(x+5)-1", "buttonSize": "normal", "id": 101}, {"group": "5. Transformaciones", "name": "f(x)=(6x^2+4)/(2x^2+1)", "expr": "(6*x^2+4)/(2*x^2+1)", "source": "p.245 actividad 44", "view": [-6, 6, 0, 5], "type": "rational", "lines": ["y=3"], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 44"], "groups": ["5. Transformaciones"], "aliases": ["f(x)=(6x^2+4)/(2x^2+1)"], "latex": "f(x)=(6x^2+4)/(2x^2+1)", "buttonSize": "wide", "id": 102}, {"group": "5. Transformaciones", "name": "g(x)=(2x^2+4)/(2x^2+1)", "expr": "(2*x^2+4)/(2*x^2+1)", "source": "p.245 actividad 44", "view": [-6, 6, 0, 5], "type": "rational", "lines": ["y=1"], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 44"], "groups": ["5. Transformaciones"], "aliases": ["g(x)=(2x^2+4)/(2x^2+1)"], "latex": "g(x)=(2x^2+4)/(2x^2+1)", "buttonSize": "wide", "id": 103}, {"group": "5. Transformaciones", "name": "g(x)=(2x^2+2)/(2x^2+1)", "expr": "(2*x^2+2)/(2*x^2+1)", "source": "p.245 actividad 44", "view": [-6, 6, 0, 4], "type": "rational", "lines": ["y=1"], "manualPoints": [], "showAxis": true, "note": "", "sources": ["p.245 actividad 44"], "groups": ["5. Transformaciones"], "aliases": ["g(x)=(2x^2+2)/(2x^2+1)"], "latex": "g(x)=(2x^2+2)/(2x^2+1)", "buttonSize": "wide", "id": 104}];
+    let currentFunction = null;
+    let ggb = null;
+    let ggbReady = false;
+
+    const params = {
+      appName: "classic",
+      width: 1050,
+      height: 740,
+      borderColor: "#ffffff",
+      showToolBar: false,
+      showMenuBar: false,
+      showAlgebraInput: false,
+      showResetIcon: false,
+      enableRightClick: false,
+      enableLabelDrags: true,
+      enableShiftDragZoom: true,
+      enableUndoRedo: false,
+      useBrowserForJS: true,
+      id: "ggbAppletTema11",
+      appletOnLoad: function(api) {
+        ggb = api;
+        ggbReady = true;
+        try {
+          api.setAxesVisible(true, true);
+          api.setGridVisible(true);
+          api.setAxisLabels(1, "x", "y", "");
+          api.setRounding("2");
+        } catch(e) {
+          console.warn(e);
+        }
+        if (currentFunction) {
+          plotFunction(currentFunction);
+        }
+      }
+    };
+
+    const applet = new GGBApplet(params, true);
+
+    window.addEventListener("load", function() {
+      applet.inject("ggb-element");
+      initMenu();
+      document.getElementById("search").addEventListener("input", renderMenu);
+      document.getElementById("back-btn").addEventListener("click", showMenu);
+      document.getElementById("rerender-btn").addEventListener("click", function() {
+        if (currentFunction) plotFunction(currentFunction);
+      });
+    });
+
+    function initMenu() {
+      document.getElementById("total-count").textContent = FUNCTIONS.length;
+      renderMenu();
+    }
+
+    function typesetElement(el, latex) {
+      if (!window.katex) {
+        el.textContent = latex;
+        return;
+      }
+      try {
+        katex.render(latex, el, {
+          throwOnError: false,
+          displayMode: false,
+          trust: true
+        });
+      } catch (e) {
+        console.warn("KaTeX error", latex, e);
+        el.textContent = latex;
+      }
+    }
+
+    function prettyAliases(fn) {
+      return [...new Set(fn.aliases || [fn.name])].slice(0, 6);
+    }
+
+    function matchesSearch(fn, q) {
+      if (!q) return true;
+      const bag = [
+        fn.name, fn.expr, fn.type, fn.group, fn.source,
+        ...(fn.sources || []),
+        ...(fn.aliases || []),
+        ...(fn.groups || [])
+      ].join(" ").toLowerCase();
+      return bag.includes(q);
+    }
+
+    function groupData(items) {
+      const map = new Map();
+      items.forEach(fn => {
+        if (!map.has(fn.group)) map.set(fn.group, []);
+        map.get(fn.group).push(fn);
+      });
+      return map;
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const filtered = FUNCTIONS.filter(fn => matchesSearch(fn, q));
+      const groups = groupData(filtered);
+      const container = document.getElementById("groups-container");
+      container.innerHTML = "";
+
+      for (const [group, items] of groups.entries()) {
+        const details = document.createElement("details");
+        details.className = "group card";
+        details.open = true;
+
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<span>${escapeHtml(group)}</span><span class="count">${items.length} funciones</span>`;
+        details.appendChild(summary);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        items.forEach(fn => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `func-btn ${fn.buttonSize || 'normal'}`;
+
+          const formula = document.createElement("div");
+          formula.className = "formula-box";
+          typesetElement(formula, fn.latex || fn.name);
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = (fn.sources || [fn.source]).filter(Boolean).join(" · ");
+
+          btn.appendChild(formula);
+          btn.appendChild(meta);
+          btn.addEventListener("click", () => openViewer(fn));
+          grid.appendChild(btn);
+        });
+
+        details.appendChild(grid);
+        container.appendChild(details);
+      }
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:20px;">No hay resultados para esa búsqueda.</div>`;
+      }
+    }
+
+    function showMenu() {
+      document.getElementById("viewer-screen").classList.remove("active");
+      document.getElementById("menu-screen").classList.add("active");
+    }
+
+    function openViewer(fn) {
+      currentFunction = fn;
+      document.getElementById("menu-screen").classList.remove("active");
+      document.getElementById("viewer-screen").classList.add("active");
+
+      document.getElementById("viewer-title").textContent = fn.name;
+      document.getElementById("viewer-group").textContent = fn.group;
+
+      const formulaBox = document.getElementById("viewer-formula");
+      formulaBox.innerHTML = "";
+      typesetElement(formulaBox, fn.latex || fn.name);
+
+      const sources = (fn.sources || [fn.source]).filter(Boolean).join(" · ");
+      document.getElementById("viewer-info").textContent =
+        `Origen: ${sources || "sin fuente indicada"} · Tipo: ${fn.type}`;
+
+      renderChips(fn);
+
+      if (ggbReady) plotFunction(fn);
+    }
+
+    function renderChips(fn) {
+      const chips = document.getElementById("chips");
+      chips.innerHTML = "";
+      prettyAliases(fn).forEach(alias => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = alias;
+        chips.appendChild(chip);
+      });
+    }
+
+    function defaultView(type) {
+      switch (type) {
+        case "absolute": return [-6, 6, -2, 8];
+        case "piecewise": return [-8, 8, -4, 8];
+        case "polynomial": return [-6, 6, -6, 10];
+        case "rational": return [-10, 10, -10, 10];
+        default: return [-8, 8, -8, 8];
+      }
+    }
+
+    function plotFunction(fn) {
+      if (!ggb) return;
+
+      const view = Array.isArray(fn.view) ? fn.view : defaultView(fn.type);
+
+      try {
+        ggb.setRepaintingActive(false);
+        ggb.newConstruction();
+        ggb.setErrorDialogsActive(false);
+        ggb.setAxesVisible(true, true);
+        ggb.setGridVisible(true);
+        ggb.setAxisLabels(1, "x", "y", "");
+        ggb.setCoordSystem(view[0], view[1], view[2], view[3]);
+        ggb.setRounding("2");
+
+        safeCommand(`f(x)=${fn.expr}`);
+        styleGeo("f", { color: [45,127,249], thickness: 6, label: false });
+
+        (fn.lines || []).forEach((lineExpr, idx) => {
+          const label = `r${idx+1}`;
+          safeCommand(`${label}:${lineExpr}`);
+          styleGeo(label, { color: [106,61,173], thickness: 4, dashed: true, label: true, labelStyle: 2 });
+        });
+
+        if (fn.type !== "piecewise") {
+          const yPointOk = safeCommand("Y0=(0,f(0))");
+          if (yPointOk) styleGeo("Y0", { color: [209,59,59], pointSize: 5, pointStyle: 0, label: true, labelStyle: 2 });
+        }
+
+        const roots = safeLabels("Roots(f)");
+        roots.forEach(label => styleGeo(label, { color: [209,59,59], pointSize: 5, pointStyle: 0, label: true, labelStyle: 2 }));
+
+        let extrema = [];
+        if (fn.type === "polynomial" || fn.type === "absolute") {
+          extrema = safeLabels("Extremum(f)");
+          extrema.forEach(label => styleGeo(label, { color: [209,59,59], pointSize: 5, pointStyle: 4, label: true, labelStyle: 2 }));
+        }
+
+        if (fn.showAxis && extrema.length === 1) {
+          safeCommand(`axis:x=x(${extrema[0]})`);
+          styleGeo("axis", { color: [106,61,173], thickness: 4, dashed: true, label: true, labelStyle: 2 });
+        }
+
+        if (fn.type === "polynomial") {
+          const infl = safeLabels("InflectionPoint(f)");
+          infl.forEach(label => styleGeo(label, { color: [209,59,59], pointSize: 5, pointStyle: 3, label: true, labelStyle: 2 }));
+        }
+
+        if (fn.type === "rational") {
+          const asym = safeLabels("Asymptote(f)");
+          asym.forEach(label => {
+            if (!/^r\d+$/.test(label)) {
+              styleGeo(label, { color: [106,61,173], thickness: 3, dashed: true, label: true, labelStyle: 2 });
+            }
+          });
+        }
+
+        (fn.manualPoints || []).forEach((p, idx) => {
+          const label = `P${idx+1}`;
+          safeCommand(`${label}=(${p.x},${p.y})`);
+          styleGeo(label, {
+            color: [243,156,18],
+            pointSize: 6,
+            pointStyle: p.open ? 2 : 0,
+            label: !p.open,
+            labelStyle: 2
+          });
+        });
+
+      } catch (e) {
+        console.warn("plotFunction error", fn.name, e);
+      } finally {
+        try {
+          ggb.setRepaintingActive(true);
+          ggb.refreshViews();
+          ggb.setUndoPoint();
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    }
+
+    function safeCommand(cmd) {
+      try {
+        return ggb.evalCommand(cmd);
+      } catch (e) {
+        console.warn("GeoGebra evalCommand error:", cmd, e);
+        return false;
+      }
+    }
+
+    function safeLabels(cmd) {
+      try {
+        const labels = ggb.evalCommandGetLabels(cmd);
+        if (!labels) return [];
+        return labels.split(",").map(x => x.trim()).filter(Boolean);
+      } catch (e) {
+        console.warn("GeoGebra evalCommandGetLabels error:", cmd, e);
+        return [];
+      }
+    }
+
+    function styleGeo(label, opts) {
+      try {
+        if (opts.color) ggb.setColor(label, opts.color[0], opts.color[1], opts.color[2]);
+        if (typeof opts.thickness === "number") ggb.setLineThickness(label, opts.thickness);
+        if (typeof opts.pointSize === "number") ggb.setPointSize(label, opts.pointSize);
+        if (typeof opts.pointStyle === "number") ggb.setPointStyle(label, opts.pointStyle);
+        if (typeof opts.label === "boolean") ggb.setLabelVisible(label, opts.label);
+        if (typeof opts.labelStyle === "number") ggb.setLabelStyle(label, opts.labelStyle);
+        if (opts.dashed) ggb.setLineStyle(label, 2);
+      } catch (e) {
+        console.warn("styleGeo error", label, e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+  </script>
+</body>
+</html>
